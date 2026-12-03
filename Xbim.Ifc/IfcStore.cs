@@ -832,6 +832,16 @@ namespace Xbim.Ifc
             }
         }
 
+        /// <summary>
+        /// Gets the registered <see cref="IReferencedModelResolver"/>, or the file-based default.
+        /// </summary>
+        /// <remarks>This is on <see cref="IfcStore"/> so that its static constructor runs, and registers the default services,
+        /// before the service provider is built</remarks>
+        internal static IReferencedModelResolver GetReferencedModelResolver()
+        {
+            return XbimServices.Current.ServiceProvider.GetService<IReferencedModelResolver>() ?? new FileReferencedModelResolver();
+        }
+
         public string FileName { get; set; }
         public IEnumerable<IReferencedModel> ReferencedModels
         {
