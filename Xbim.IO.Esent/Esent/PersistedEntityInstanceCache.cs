@@ -965,13 +965,18 @@ namespace Xbim.IO.Esent
                     {
                         using (var reader = readGeomStore.BeginRead())
                         {
+                            // the target numbers geometries itself, in a sequence shared with region collections,
+                            // so each instance is linked to the label its geometry got in the target
+                            var labels = new Dictionary<int, int>();
                             foreach (var shapeGeom in reader.ShapeGeometries)
                             {
-                                writer.AddShapeGeometry(shapeGeom);
+                                var sourceLabel = shapeGeom.ShapeLabel;
+                                labels[sourceLabel] = writer.AddShapeGeometry(shapeGeom);
                             }
                             foreach (var shapeInstance in reader.ShapeInstances)
                             {
-                                writer.AddShapeInstance(shapeInstance, shapeInstance.ShapeGeometryLabel);
+                                writer.AddShapeInstance(shapeInstance,
+                                    labels.TryGetValue(shapeInstance.ShapeGeometryLabel, out var label) ? label : shapeInstance.ShapeGeometryLabel);
                             }
                             foreach (var regions in reader.ContextRegions)
                             {
