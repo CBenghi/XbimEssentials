@@ -13,6 +13,7 @@ using Xbim.Common.Federation;
 using Xbim.Common.Geometry;
 using Xbim.Common.Metadata;
 using Xbim.Common.Step21;
+using Xbim.IO.Persistence;
 
 namespace Xbim.IO.Esent
 {
@@ -771,6 +772,7 @@ namespace Xbim.IO.Esent
         /// <returns>True if successful</returns>
         public virtual bool Open(string fileName, XbimDBAccess accessMode = XbimDBAccess.Read, ReportProgressDelegate progDelegate = null)
         {
+            ThrowIfSqliteFile(fileName);
             try
             {
                 Close();
@@ -1252,6 +1254,7 @@ namespace Xbim.IO.Esent
 
         public static IStepFileHeader GetStepFileHeader(string fileName)
         {
+            ThrowIfSqliteFile(fileName);
             EsentModel esentModel = null;
             EsentEntityCursor entTable = null;
 
@@ -1284,6 +1287,17 @@ namespace Xbim.IO.Esent
                     esentModel.Dispose();
                 }
             }
+        }
+
+        /// <summary>
+        /// Esent attaches databases writable even when read access is requested, so a SQLite file passed to it by
+        /// mistake is rejected before Esent touches it
+        /// </summary>
+        private static void ThrowIfSqliteFile(string fileName)
+        {
+            if (SqliteFileSignature.IsSqliteFile(fileName))
+                throw new XbimException($"'{fileName}' is a SQLite database (.xbimp format), which the Esent model can't open. " +
+                    "Open it with the SQLite model instead (AddSqliteModel())");
         }
 
         public void CreateFrom(IModel model, string fileName, ReportProgressDelegate progDelegate = null)

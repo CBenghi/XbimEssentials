@@ -671,6 +671,11 @@ namespace Xbim.Ifc
                     extension = ".ifcxml";
                     actualFormat = StorageType.IfcXml;
                 }
+                else if (format.Value.HasFlag(StorageType.Xbimp))
+                {
+                    extension = ".xbimp";
+                    actualFormat = StorageType.Xbimp;
+                }
                 else if (format.Value.HasFlag(StorageType.Xbim))
                 {
                     extension = ".xbim";
@@ -688,6 +693,8 @@ namespace Xbim.Ifc
                     actualFormat = StorageType.IfcXml;
                 else if (extension == ".xbim")
                     actualFormat = StorageType.Xbim;
+                else if (extension == ".xbimp")
+                    actualFormat = StorageType.Xbimp;
                 else if (extension == ".ifc")
                     actualFormat = StorageType.Ifc; //the default
                 else
@@ -709,7 +716,9 @@ namespace Xbim.Ifc
         private void SaveAs(string destinationFileName, StorageType requiredFormat, ReportProgressDelegate progDelegate)
         {
             FileName = destinationFileName;
-            if (requiredFormat.HasFlag(StorageType.Xbim)) //special case for xbim
+            // special case for the database formats: the provider writes them. Each provider accepts only the format of
+            // its own engine, so .xbimp is never written by Esent
+            if (requiredFormat.HasFlag(StorageType.Xbim) || requiredFormat.HasFlag(StorageType.Xbimp))
             {
                 ModelProvider.Persist(Model, destinationFileName, progDelegate);
             }

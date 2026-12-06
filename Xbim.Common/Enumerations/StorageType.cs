@@ -29,7 +29,12 @@ namespace Xbim.IO
         Xbim = 8,
         Stp = 16,
         StpZip = 32,
-        Zip = 64
+        Zip = 64,
+        /// <summary>
+        ///   Xbim portable format: a SQLite database, opened with the SQLite model (Xbim.IO.Sqlite).
+        ///   It is not the Esent format of <see cref="Xbim"/>
+        /// </summary>
+        Xbimp = 128
     }
     public static class IfcStorageTypeExtensions
     {
@@ -42,6 +47,7 @@ namespace Xbim.IO
             if (ext == ".ifcxml") return IO.StorageType.IfcXml;
             if (ext == ".ifczip") return IO.StorageType.IfcZip;
             if (ext == ".xbim") return IO.StorageType.Xbim;
+            if (ext == ".xbimp") return IO.StorageType.Xbimp;
             if (ext == ".stp") return IO.StorageType.Stp;
             if (ext == ".stpzip") return IO.StorageType.StpZip;
             if (ext.Contains("zip")) return IO.StorageType.Zip;

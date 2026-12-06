@@ -38,6 +38,8 @@ namespace Xbim.IO.Memory
 
         public override IModel Create(XbimSchemaVersion ifcVersion, XbimStoreType storageType)
         {
+            if (storageType == XbimStoreType.SqliteDatabase)
+                throw new NotSupportedException("The MemoryModelProvider does not support SQLite models. Register the SQLite model provider with AddSqliteModel()");
             var factory = GetFactory(ifcVersion);
             return new MemoryModel(factory, _loggerFactory);
         }
@@ -111,6 +113,10 @@ namespace Xbim.IO.Memory
             if (storageType == StorageType.Xbim) //open the XbimFile
             {
                 throw new NotSupportedException("The MemoryModelProvider does not support loading of XBIM files.");
+            }
+            else if (storageType == StorageType.Xbimp)
+            {
+                throw new NotSupportedException("The MemoryModelProvider does not support loading of .xbimp files. Register the SQLite model provider with AddSqliteModel()");
             }
             else //it will be an IFC file if we are at this point
             {

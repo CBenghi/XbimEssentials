@@ -9,6 +9,10 @@ namespace Xbim.IO
     public enum XbimStoreType
     {
         EsentDatabase,
-        InMemoryModel
+        InMemoryModel,
+        /// <summary>
+        /// A SQLite database (Xbim.IO.Sqlite)
+        /// </summary>
+        SqliteDatabase
     }
 }

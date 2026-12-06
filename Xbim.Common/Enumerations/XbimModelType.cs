@@ -6,6 +6,10 @@
     public enum XbimModelType: byte
     {
         EsentModel,
-        MemoryModel
+        MemoryModel,
+        /// <summary>
+        /// A model backed by a SQLite database (Xbim.IO.Sqlite)
+        /// </summary>
+        SqliteModel
     }
 }

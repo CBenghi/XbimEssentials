@@ -94,6 +94,8 @@ namespace Xbim.Ifc
         /// <returns></returns>
         public override IModel Create(XbimSchemaVersion ifcVersion, XbimStoreType storageType)
         {
+            if (storageType == XbimStoreType.SqliteDatabase)
+                throw new NotSupportedException($"{nameof(HeuristicModelProvider)} does not support SQLite models. Register the SQLite model provider with AddSqliteModel()");
             var factory = GetFactory(ifcVersion);
             if (storageType == XbimStoreType.EsentDatabase)
             {
@@ -294,6 +296,8 @@ namespace Xbim.Ifc
             ReportProgressDelegate progDelegate = null, XbimDBAccess accessMode = XbimDBAccess.Read, int codePageOverride = -1)
         {
             var storageType = path.StorageType();
+            if (storageType == StorageType.Xbimp)
+                throw new NotSupportedException($"{nameof(HeuristicModelProvider)} cannot open .xbimp files, which need the SQLite model. Register it with AddSqliteModel()");
 
             if (storageType == StorageType.Xbim) //open the XbimFile
             {
@@ -355,6 +359,8 @@ namespace Xbim.Ifc
         /// <param name="progDelegate"></param>
         public override void Persist(IModel model, string fileName, ReportProgressDelegate progDelegate = null)
         {
+            if (fileName.StorageType() == StorageType.Xbimp)
+                throw new NotSupportedException($"{nameof(HeuristicModelProvider)} writes the Esent .xbim format only. Register the SQLite model provider with AddSqliteModel() to save .xbimp files");
             if (model is EsentModel esentModel)
             {
                 var fullSourcePath = Path.GetFullPath(esentModel.DatabaseName);
