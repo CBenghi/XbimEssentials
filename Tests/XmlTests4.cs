@@ -85,7 +85,8 @@ namespace Xbim.Essentials.Tests
         [TestMethod]
         public void Ifc4HeaderSerialization()
         {
-            const string outPath = "..\\..\\HeaderSampleIfc4.xml";
+            // in the output folder of the framework: test runs of several frameworks can overlap
+            const string outPath = "HeaderSampleIfc4.xml";
             using (var model = new IO.Memory.MemoryModel(ef4))
             {
                 model.Header.FileName.Name = "Sample model";
@@ -132,7 +133,8 @@ namespace Xbim.Essentials.Tests
         [TestMethod]
         public void ListSerializationTests()
         {
-            const string outPath = "..\\..\\ListSerializationTest.xml";
+            // in the output folder of the framework: test runs of several frameworks can overlap
+            const string outPath = "ListSerializationTest.xml";
             using (var model = new IO.Memory.MemoryModel(ef4))
             {
                 using (var txn = model.BeginTransaction("site"))

@@ -150,7 +150,7 @@ namespace Xbim.Essentials.Tests
         public void CopyWallsOver()
         {
             const string original = "TestFiles\\4walls1floorSite.ifc";
-            const string inserted = "..\\..\\Inserted.ifc";
+            const string inserted = "Inserted.ifc";
 
             PropertyTranformDelegate semanticFilter = (property, parentObject) =>
             {
@@ -267,7 +267,7 @@ namespace Xbim.Essentials.Tests
                             iModel.InsertCopy(root, mappings, Filter, false, true);
                         }
                         txn.Commit();
-                        using (var fileStream = new StreamWriter("..\\..\\SampleHouseSemantic4.ifc"))
+                        using (var fileStream = new StreamWriter("SampleHouseSemantic4.ifc"))
                         {
                             iModel.SaveAsStep21(fileStream);
                         }

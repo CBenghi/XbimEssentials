@@ -36,7 +36,7 @@ namespace Xbim.Essentials.Tests
                     Assert.IsTrue(inverseEntity.Location.EntityLabel == replacement.EntityLabel);
                     txn.Commit();
                 }
-                using (var fileStream = new StreamWriter("..\\..\\ReplaceResult_Single.ifc"))
+                using (var fileStream = new StreamWriter("ReplaceResult_Single.ifc"))
                 {
                     model.SaveAsStep21(fileStream);
                 }
@@ -66,7 +66,7 @@ namespace Xbim.Essentials.Tests
 
                     txn.Commit();
                 }
-                using (var fileStream = new StreamWriter("..\\..\\ReplaceResult_List.ifc"))
+                using (var fileStream = new StreamWriter("ReplaceResult_List.ifc"))
                 {
                     model.SaveAsStep21(fileStream);
                 }
@@ -99,7 +99,7 @@ namespace Xbim.Essentials.Tests
                     Assert.IsTrue(flatList.Contains(replacement));
                     txn.Commit();
                 }
-                using (var fileStream = new StreamWriter("..\\..\\ReplaceResult_NestedList.ifc"))
+                using (var fileStream = new StreamWriter("ReplaceResult_NestedList.ifc"))
                 {
                     model.SaveAsStep21(fileStream);
                 }
