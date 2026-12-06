@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>netstandard2.0;net8.0;net10.0</TargetFrameworks>
+    <Title>Xbim multi-store: conversion between model stores</Title>
+    <Description>Works with more than one xbim model store: converts Esent .xbim models to SQLite .xbimp files, copying entities and shape geometry as stored (Windows only, as it reads Esent databases).</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Xbim.IO.Esent\Xbim.IO.Esent.csproj" />
+    <ProjectReference Include="..\Xbim.IO.Sqlite\Xbim.IO.Sqlite.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\xbim-toolkit-icon.png" Pack="True" PackagePath="\" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Title>Xbim multi-store command-line converter</Title>
+    <Description>Converts xbim models between stores from the command line: Esent .xbim models to SQLite .xbimp files. Windows only, as it reads Esent databases.</Description>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>xbim-multistore</ToolCommandName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Xbim.IO.MultiStore\Xbim.IO.MultiStore.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\xbim-toolkit-icon.png" Pack="True" PackagePath="\" />
+  </ItemGroup>
+</Project>
