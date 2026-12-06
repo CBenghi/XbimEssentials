@@ -39,6 +39,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Xbim.IO.Sqlite", "Xbim.IO.S
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Xbim.Essentials.Sqlite.Tests", "Xbim.Essentials.Sqlite.Tests\Xbim.Essentials.Sqlite.Tests.csproj", "{A4306B2A-B8A8-461F-8B73-722F918EAFF1}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Xbim.Essentials.Benchmarks", "Xbim.Essentials.Benchmarks\Xbim.Essentials.Benchmarks.csproj", "{B5F12899-C9BD-4819-91EA-37FF1B438A8D}"
+EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Xbim.Essentials.Sqlite.Memory.Tests", "Xbim.Essentials.Sqlite.Memory.Tests\Xbim.Essentials.Sqlite.Memory.Tests.csproj", "{E0F2C409-850C-4BC6-9D95-6DBE3C32CFF4}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Xbim.IO.MultiStore", "Xbim.IO.MultiStore\Xbim.IO.MultiStore.csproj", "{22E107A4-CD11-4D7D-BCBF-F21937AF448D}"
@@ -187,6 +189,18 @@ Global
 		{A4306B2A-B8A8-461F-8B73-722F918EAFF1}.Release|x64.Build.0 = Release|Any CPU
 		{A4306B2A-B8A8-461F-8B73-722F918EAFF1}.Release|x86.ActiveCfg = Release|Any CPU
 		{A4306B2A-B8A8-461F-8B73-722F918EAFF1}.Release|x86.Build.0 = Release|Any CPU
+		{B5F12899-C9BD-4819-91EA-37FF1B438A8D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B5F12899-C9BD-4819-91EA-37FF1B438A8D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B5F12899-C9BD-4819-91EA-37FF1B438A8D}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{B5F12899-C9BD-4819-91EA-37FF1B438A8D}.Debug|x64.Build.0 = Debug|Any CPU
+		{B5F12899-C9BD-4819-91EA-37FF1B438A8D}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{B5F12899-C9BD-4819-91EA-37FF1B438A8D}.Debug|x86.Build.0 = Debug|Any CPU
+		{B5F12899-C9BD-4819-91EA-37FF1B438A8D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B5F12899-C9BD-4819-91EA-37FF1B438A8D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B5F12899-C9BD-4819-91EA-37FF1B438A8D}.Release|x64.ActiveCfg = Release|Any CPU
+		{B5F12899-C9BD-4819-91EA-37FF1B438A8D}.Release|x64.Build.0 = Release|Any CPU
+		{B5F12899-C9BD-4819-91EA-37FF1B438A8D}.Release|x86.ActiveCfg = Release|Any CPU
+		{B5F12899-C9BD-4819-91EA-37FF1B438A8D}.Release|x86.Build.0 = Release|Any CPU
 		{E0F2C409-850C-4BC6-9D95-6DBE3C32CFF4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{E0F2C409-850C-4BC6-9D95-6DBE3C32CFF4}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{E0F2C409-850C-4BC6-9D95-6DBE3C32CFF4}.Debug|x64.ActiveCfg = Debug|Any CPU
