@@ -419,7 +419,8 @@ namespace Xbim.IO.Esent
             else
             {
                 _binaryWriter.Write((byte)P21ParseAction.SetFloatValue);
-                _binaryWriter.Write(Convert.ToDouble(value, CultureInfo.InvariantCulture));
+                // same reading as the memory model, which accepts the C runtime's -1.#IND, 1.#INF and -1.#INF
+                _binaryWriter.Write(value.ToDouble());
             }
             if (_listNestLevel == 0) _currentInstance.CurrentParamIndex++;
         }
