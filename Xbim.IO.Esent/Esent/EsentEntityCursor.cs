@@ -11,10 +11,11 @@ using Xbim.Common.Exceptions;
 using Xbim.Common.Configuration;
 using Xbim.Common.Metadata;
 using Xbim.Common.Step21;
+using Xbim.IO.Persistence;
 
 namespace Xbim.IO.Esent
 {
-    public class EsentEntityCursor : EsentCursor
+    public class EsentEntityCursor : EsentCursor, IEntitySink
     {
         private ILogger _logger;
 
@@ -255,6 +256,21 @@ namespace Xbim.IO.Esent
 
 
         public JET_COLUMNID ColIdEntityData { get { return _colIdEntityData; } }
+
+        IEntitySinkTransaction IEntitySink.BeginTransaction()
+        {
+            return new EsentEntitySinkTransaction(BeginLazyTransaction());
+        }
+
+        void IEntitySink.AddEntity(int label, short typeId, IEnumerable<int> indexKeys, byte[] data, bool? indexed, IEntitySinkTransaction transaction)
+        {
+            AddEntity(label, typeId, indexKeys, data, indexed, ((EsentEntitySinkTransaction)transaction).Transaction);
+        }
+
+        void IEntitySink.WriteHeader(IStepFileHeader header)
+        {
+            WriteHeader(header);
+        }
 
         internal void WriteHeader(IStepFileHeader ifcFileHeader)
         {

@@ -24,6 +24,7 @@ using System.Threading.Tasks;
 using Xbim.Common;
 using Xbim.Common.Step21;
 using Xbim.IO.Parser;
+using Xbim.IO.Persistence;
 using Xbim.IO.Step21;
 using Xbim.IO.Step21.Parser;
 
@@ -75,7 +76,7 @@ namespace Xbim.IO.Esent
         private readonly Stack<Part21Entity> _processStack = new Stack<Part21Entity>();
         private PropertyValue _propertyValue;
         private int _listNestLevel = -1;
-        private readonly StepFileHeader _header = new StepFileHeader(StepFileHeader.HeaderCreationMode.LeaveEmpty, new EsentModel());
+        private readonly StepFileHeader _header;
         private readonly ILogger _logger;
 
         public StepFileHeader Header
@@ -85,9 +86,9 @@ namespace Xbim.IO.Esent
 
 
 
-        private readonly EsentEntityCursor _table;
+        private readonly IEntitySink _table;
 
-        private readonly PersistedEntityInstanceCache _modelCache;
+        private readonly IPersistedEntityCache _modelCache;
         const int TransactionBatchSize = 100;
         private int _entityCount = 0;
         private readonly int _codePageOverride = -1;
@@ -99,13 +100,15 @@ namespace Xbim.IO.Esent
 
 
 
-        internal P21ToIndexParser(Stream inputP21, long streamSize,  EsentEntityCursor table, PersistedEntityInstanceCache cache, int codePageOverride = -1, ILoggerFactory loggerFactory = default)
+        internal P21ToIndexParser(Stream inputP21, long streamSize, IEntitySink table, IPersistedEntityCache cache, int codePageOverride = -1, ILoggerFactory loggerFactory = default)
             : base(inputP21, loggerFactory)
         {
 
             this._table = table;
             //  this.transaction = transaction;
             _modelCache = cache;
+            // an empty header does not use the model; the cache's model avoids creating an engine-specific one
+            _header = new StepFileHeader(StepFileHeader.HeaderCreationMode.LeaveEmpty, cache.Model);
             _entityCount = 0;
             _streamSize = streamSize;
             _codePageOverride = codePageOverride;
@@ -152,7 +155,7 @@ namespace Xbim.IO.Esent
             _storeProcessor = Task.Factory.StartNew(() =>
             {
 
-                using (var transaction = _table.BeginLazyTransaction())
+                using (var transaction = _table.BeginTransaction())
                 {
                     while (!_toStore.IsCompleted)
                     {
