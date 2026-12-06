@@ -7,6 +7,7 @@ using Xbim.Common;
 using Xbim.Common.Step21;
 using Xbim.IO.Esent;
 using Xbim.IO.Memory;
+using Xbim.IO.Sqlite;
 
 namespace Xbim.Essentials.Tests.Utilities
 {
@@ -38,6 +39,17 @@ namespace Xbim.Essentials.Tests.Utilities
                 return Ifc.IfcStore.Open(path, null, null, (pct, o) => { });
             });
 
+            // SQLite in both storage modes
+            foreach (var mode in new[] { SqliteStorageMode.File, SqliteStorageMode.Memory })
+            {
+                FileProviders.Add((path) =>
+                {
+                    var model = new SqliteModel(MemoryModel.GetFactory(MemoryModel.GetSchemaVersion(path)), null, new SqliteEngineOptions { StorageMode = mode });
+                    model.CreateFrom(path, SqliteModel.TemporaryFileName(), keepOpen: true, deleteOnClose: true);
+                    return model;
+                });
+            }
+
             ModelProviders.Add((factory) =>
             {
                 return new MemoryModel(factory);
@@ -45,6 +57,14 @@ namespace Xbim.Essentials.Tests.Utilities
             ModelProviders.Add((factory) =>
             {
                 return EsentModel.CreateTemporaryModel(factory);
+            });
+            ModelProviders.Add((factory) =>
+            {
+                return SqliteModel.CreateTemporaryModel(factory, new SqliteEngineOptions { StorageMode = SqliteStorageMode.File });
+            });
+            ModelProviders.Add((factory) =>
+            {
+                return SqliteModel.CreateTemporaryModel(factory, new SqliteEngineOptions { StorageMode = SqliteStorageMode.Memory });
             });
         }
 

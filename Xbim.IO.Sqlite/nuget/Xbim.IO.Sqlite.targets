@@ -1,0 +1,34 @@
+﻿<Project>
+  <!--
+    Native SQLite for .NET Framework applications built for AnyCPU.
+
+    SQLitePCLRaw.lib.e_sqlite3 3.x copies e_sqlite3.dll to the output of a .NET Framework build only when the platform
+    is x86, x64 or arm64; an AnyCPU build gets none and fails when the first SQLite connection opens. Here the Windows
+    builds are copied to runtimes\<rid>\native\, where SQLitePCLRaw looks for the one that matches the architecture of
+    the process. Builds with a RuntimeIdentifier or a specific platform, and .NET (Core) builds, are left to
+    SQLitePCLRaw.
+
+    The DLLs come from the SQLitePCLRaw.lib.e_sqlite3 version that Xbim.IO.Sqlite was built with.
+    Set XbimSqliteCopyNativeLibraries to false to manage the native library yourself.
+  -->
+  <PropertyGroup>
+    <XbimSqliteCopyNativeLibraries Condition="'$(XbimSqliteCopyNativeLibraries)' == ''">true</XbimSqliteCopyNativeLibraries>
+    <_XbimSqliteNativeFolder>$(MSBuildThisFileDirectory)..\build\native\</_XbimSqliteNativeFolder>
+  </PropertyGroup>
+
+  <!--
+    SQLitePCLRaw.lib.e_sqlite3 3.x also stops .NET Framework AnyCPU builds with "This package does not support Any CPU
+    builds" (target CheckForAnyCPU, in its .props). This file is imported after it, so this definition replaces it:
+    the error stays when the native libraries are not copied here.
+  -->
+  <Target Name="CheckForAnyCPU" BeforeTargets="BeforeBuild">
+    <Error Text="This package does not support Any CPU builds"
+           Condition="'$(XbimSqliteCopyNativeLibraries)' != 'true' AND '$(RuntimeIdentifier)' == '' AND $(Platform.Replace(' ', '').ToLower()) == 'anycpu'" />
+  </Target>
+
+  <ItemGroup Condition="'$(XbimSqliteCopyNativeLibraries)' == 'true' AND '$(TargetFrameworkIdentifier)' == '.NETFramework' AND '$(RuntimeIdentifier)' == '' AND '$(Platform)' != 'x86' AND '$(Platform)' != 'x64' AND '$(Platform)' != 'arm64'">
+    <None Include="$(_XbimSqliteNativeFolder)win-x64\e_sqlite3.dll" Link="runtimes\win-x64\native\e_sqlite3.dll" CopyToOutputDirectory="PreserveNewest" Visible="false" Pack="false" />
+    <None Include="$(_XbimSqliteNativeFolder)win-x86\e_sqlite3.dll" Link="runtimes\win-x86\native\e_sqlite3.dll" CopyToOutputDirectory="PreserveNewest" Visible="false" Pack="false" />
+    <None Include="$(_XbimSqliteNativeFolder)win-arm64\e_sqlite3.dll" Link="runtimes\win-arm64\native\e_sqlite3.dll" CopyToOutputDirectory="PreserveNewest" Visible="false" Pack="false" />
+  </ItemGroup>
+</Project>

@@ -86,6 +86,17 @@ namespace Xbim.Essentials.Tests
         }
 
         [Fact]
+        public void SqliteModelProvider_resolves_with_its_options()
+        {
+            SuT.ConfigureServices(s => s.AddXbimToolkit(opt => opt.AddSqliteModel(o => o.ImportCommitInterval = 5)));
+
+            var provider = SuT.ServiceProvider.GetRequiredService<IModelProvider>();
+            provider.Should().BeOfType<Xbim.IO.Sqlite.SqliteModelProvider>();
+            SuT.ServiceProvider.GetRequiredService<Microsoft.Extensions.Options.IOptionsMonitor<Xbim.IO.Sqlite.SqliteEngineOptions>>()
+                .CurrentValue.ImportCommitInterval.Should().Be(5);
+        }
+
+        [Fact]
         public void HeuristicModelProvider_resolves()
         {
             SuT.ConfigureServices(s => s.AddXbimToolkit(opt => opt.AddHeuristicModel()));

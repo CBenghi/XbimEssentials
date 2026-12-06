@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>netstandard2.0;net8.0;net10.0</TargetFrameworks>
+    <Title>Xbim IO for SQLite</Title>
+    <Description>Manages IFC or STEP models backed by a SQLite database (.xbimp files), on any operating system. Opt-in alternative to the Esent model.</Description>
+    <!-- Native SQLite only (base name e_sqlite3), versioned after SQLite. It replaces the vulnerable 2.1.11 build
+         that Microsoft.Data.Sqlite 10 brings (GHSA-2m69-gcr7-jv3q); the 2.1 provider calls the stable C API -->
+    <SqliteNativeVersion>3.53.3</SqliteNativeVersion>
+    <SqliteNativeFolder>$(NuGetPackageRoot)sqlitepclraw.lib.e_sqlite3\$(SqliteNativeVersion)\runtimes\</SqliteNativeFolder>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Xbim.Common\Xbim.Common.csproj" />
+    <ProjectReference Include="..\Xbim.IO.MemoryModel\Xbim.IO.MemoryModel.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- 10.0.x is the newest line that still targets netstandard2.0 and net8.0; 11.0 targets net10.0 only -->
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.10" />
+    <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="$(SqliteNativeVersion)" />
+    <PackageReference Include="Microsoft.Extensions.Options" Version="10.0.9" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\xbim-toolkit-icon.png" Pack="True" PackagePath="\" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Native SQLite for .NET Framework AnyCPU applications, copied from the package above: see
+         nuget\Xbim.IO.Sqlite.targets, packed into build and buildTransitive (a build folder here would be ignored
+         by git) -->
+    <None Include="nuget\Xbim.IO.Sqlite.targets" Pack="true" PackagePath="build\;buildTransitive\" />
+    <None Include="$(SqliteNativeFolder)win-x64\native\e_sqlite3.dll" Pack="true" PackagePath="build\native\win-x64\" Visible="false" />
+    <None Include="$(SqliteNativeFolder)win-x86\native\e_sqlite3.dll" Pack="true" PackagePath="build\native\win-x86\" Visible="false" />
+    <None Include="$(SqliteNativeFolder)win-arm64\native\e_sqlite3.dll" Pack="true" PackagePath="build\native\win-arm64\" Visible="false" />
+  </ItemGroup>
+</Project>
