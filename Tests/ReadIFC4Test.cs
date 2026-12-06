@@ -46,7 +46,7 @@ namespace Xbim.Essentials.Tests
             Assert.AreEqual(9, pl.CoordList.SelectMany(c => c).Count());
 
             //write new file
-            using (var fileStream = new StreamWriter("..\\..\\SerializedNestedList.ifc"))
+            using (var fileStream = new StreamWriter("SerializedNestedList.ifc"))
             {
                 model.SaveAsStep21(fileStream);
             }
