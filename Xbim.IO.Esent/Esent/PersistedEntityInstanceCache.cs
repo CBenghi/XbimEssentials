@@ -17,6 +17,7 @@ using Xbim.Common.Exceptions;
 using Xbim.Common.Geometry; 
 using Xbim.Common.Metadata;
 using Xbim.Common.Step21;
+using Xbim.IO.Persistence;
 using Xbim.IO.Step21;
 using Xbim.IO.Step21.Parser;
 using Xbim.IO.Xml;
@@ -213,7 +214,7 @@ namespace Xbim.IO.Esent
         JET_efvOptionallyUniqueIndices = 9600
     }
 
-    public class PersistedEntityInstanceCache : IDisposable
+    public class PersistedEntityInstanceCache : IDisposable, IPersistedEntityCache
     {
 
         /// <summary>
@@ -2595,6 +2596,24 @@ namespace Xbim.IO.Esent
                 return _model;
             }
         }
+
+        #region IPersistedEntityCache
+
+        IModel IPersistedEntityCache.Model => _model;
+
+        bool IPersistedEntityCache.IsCaching => IsCaching;
+
+        ConcurrentDictionary<int, IPersistEntity> IPersistedEntityCache.Read => Read;
+
+        BlockingCollection<StepForwardReference> IPersistedEntityCache.ForwardReferences => ForwardReferences;
+
+        void IPersistedEntityCache.AddForwardReference(StepForwardReference forwardReference) => AddForwardReference(forwardReference);
+
+        IPersistEntity IPersistedEntityCache.GetInstance(int label, bool loadProperties, bool unCached) => GetInstance(label, loadProperties, unCached);
+
+        IPersistEntity IPersistedEntityCache.GetOrCreateInstanceFromCache(int label, Type type, byte[] properties) => GetOrCreateInstanceFromCache(label, type, properties);
+
+        #endregion
 
         internal XbimGeometryData GetGeometryData(int geomLabel)
         {
