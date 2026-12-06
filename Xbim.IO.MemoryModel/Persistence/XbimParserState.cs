@@ -8,7 +8,7 @@ using Xbim.Common.Metadata;
 using Xbim.Common.Step21;
 using Xbim.IO.Parser;
 
-namespace Xbim.IO.Esent
+namespace Xbim.IO.Persistence
 {
     internal class XbimParserState
     {
