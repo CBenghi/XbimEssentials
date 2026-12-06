@@ -9,6 +9,7 @@ using Xbim.Common;
 using Xbim.Common.Geometry;
 using Xbim.Common.Step21;
 using Xbim.Common.XbimExtensions;
+using Xbim.Essentials.Tests;
 using Xbim.Ifc;
 using Xbim.Ifc4;
 using Xbim.Ifc4.SharedBldgElements;
@@ -26,6 +27,7 @@ namespace Xbim.IO.Tests
         [TestMethod]
         public void EsentGeometryStoreIsEmptyAfterReopen()
         {
+            TestEngine.RequireEsent("uses the Esent provider; GeometryStoreEngineTests covers both engines");
             var db = Guid.NewGuid().ToString() + ".xbim";
             var ifc = "TestFiles\\4walls1floorSite.ifc";
             var p = new EsentModelProvider { DatabaseFileName = db };
@@ -41,7 +43,7 @@ namespace Xbim.IO.Tests
         [TestMethod]
         public void GeometryBinaryRead()
         {
-            ParseGeometry("TestFiles\\ShortRebar.xBIM");
+            ParseGeometry(TestEngine.DatabaseTestFile("TestFiles\\ShortRebar.xBIM"));
             // ParseGeometry("OneWall.xBIM");
         }
 
@@ -69,7 +71,8 @@ namespace Xbim.IO.Tests
         {
             XbimMatrix3D WorldCoord = new XbimMatrix3D(-0.228171504575237, -0.973620955248947, 0, 0, 0.973620955248947, -0.228171504575237, 0, 0, 0, 0, 1, 0, 543188712, 259041729, 16000, 1);
             var creds = new XbimEditorCredentials();
-            using (IfcStore model = IfcStore.Create(@"RegionTest.xbim", creds, XbimSchemaVersion.Ifc2X3))
+            var regionTestFile = "RegionTest" + TestEngine.DatabaseExtension;
+            using (IfcStore model = IfcStore.Create(regionTestFile, creds, XbimSchemaVersion.Ifc2X3))
             {
                 var geomStore = model.GeometryStore;
                 using (var txn = geomStore.BeginInit())
@@ -86,7 +89,7 @@ namespace Xbim.IO.Tests
                 model.Close();
             }
 
-            using (var model = IfcStore.Open(@"RegionTest.xbim"))
+            using (var model = IfcStore.Open(regionTestFile))
             {
                 var geomStore = model.GeometryStore;
                 Assert.IsFalse(geomStore.IsEmpty);
@@ -107,6 +110,7 @@ namespace Xbim.IO.Tests
         [TestMethod]
         public void EsentGeometryStoreReopenAddTest()
         {
+            TestEngine.RequireEsent("uses the Esent provider; GeometryStoreEngineTests covers both engines");
             var testEsentFile = nameof(EsentGeometryStoreReopenAddTest) + ".xbim";
             File.Delete(testEsentFile);
 
@@ -165,7 +169,7 @@ namespace Xbim.IO.Tests
         [TestMethod]
         public void IfcStoreGeometryStoreAddTest()
         {
-            var testEsentFile = nameof(IfcStoreGeometryStoreAddTest) + ".xbim";
+            var testEsentFile = nameof(IfcStoreGeometryStoreAddTest) + TestEngine.DatabaseExtension;
             File.Delete(testEsentFile);
             using (var model = IfcStore.Open("TestFiles\\SampleHouse4.ifc"))
             {
@@ -206,7 +210,7 @@ namespace Xbim.IO.Tests
 
                     txn.Commit();
                 }
-                model.SaveAs(testEsentFile, StorageType.Xbim);
+                model.SaveAs(testEsentFile, TestEngine.DatabaseStorageType);
                 model.Close();
             }
             using (var model = IfcStore.Open(testEsentFile))
@@ -347,7 +351,7 @@ namespace Xbim.IO.Tests
         [TestMethod]
         public void EsentGeometryStoreMultiThreadTest()
         {
-            using (var model = IfcStore.Create(null, XbimSchemaVersion.Ifc4, XbimStoreType.EsentDatabase))
+            using (var model = IfcStore.Create(null, XbimSchemaVersion.Ifc4, TestEngine.DatabaseStoreType))
             {
 
                 var store = model.GeometryStore;

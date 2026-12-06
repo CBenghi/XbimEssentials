@@ -516,7 +516,7 @@ namespace Xbim.Essentials.Tests
                 EditorsOrganisationName = "XbimTeam"
             };
 
-            using (var store = IfcStore.Create(credentials, XbimSchemaVersion.Ifc2X3, XbimStoreType.EsentDatabase))
+            using (var store = IfcStore.Create(credentials, XbimSchemaVersion.Ifc2X3, TestEngine.DatabaseStoreType))
             {
                 using (var txn = store.BeginTransaction())
                 {
@@ -527,7 +527,7 @@ namespace Xbim.Essentials.Tests
                 store.SaveAs("esent2x3.ifc");
                 store.Close();
             }
-            using (var store = IfcStore.Create(credentials, XbimSchemaVersion.Ifc4, XbimStoreType.EsentDatabase))
+            using (var store = IfcStore.Create(credentials, XbimSchemaVersion.Ifc4, TestEngine.DatabaseStoreType))
             {
                 using (var txn = store.BeginTransaction())
                 {
@@ -539,7 +539,7 @@ namespace Xbim.Essentials.Tests
                 store.Close();
 
             }
-            using (var store = IfcStore.Create(credentials, XbimSchemaVersion.Ifc4x3, XbimStoreType.EsentDatabase))
+            using (var store = IfcStore.Create(credentials, XbimSchemaVersion.Ifc4x3, TestEngine.DatabaseStoreType))
             {
                 using (var txn = store.BeginTransaction())
                 {
@@ -728,7 +728,7 @@ namespace Xbim.Essentials.Tests
         [TestMethod]
         public void IfcStoreSaveAsXbimTest()
         {
-            const string DoorEs = "4walls1floorSiteDoorES.xbim";
+            var DoorEs = "4walls1floorSiteDoorES" + TestEngine.DatabaseExtension;
             const string DoorEs2 = "4walls1floorSiteDoorES2.Ifc";
             File.Delete(DoorEs);
             File.Delete(DoorEs2);
@@ -760,6 +760,7 @@ namespace Xbim.Essentials.Tests
         [TestMethod]
         public void FileBasedStore_Should_TidyUp_OnClose()
         {
+            TestEngine.RequireDatabaseFile("checks the temporary file of the store");
             string xbimFile;
             // Load with Esent/File-based store - creates a temp xbim file in %TEMP%
             using (var ifcStore = IfcStore.Open("TestFiles\\4walls1floorSite.ifc", null, 0))
@@ -775,6 +776,7 @@ namespace Xbim.Essentials.Tests
         [TestMethod]
         public void Issue206_FileBasedStore_Should_TidyUp_JFM_on_Close()
         {
+            TestEngine.RequireEsent("checks Esent's .jfm flush map file");
             string xbimFile;
             string flushmapFile;
             // Load with Esent/File-based store - creates a temp xbim file in %TEMP%
@@ -796,7 +798,7 @@ namespace Xbim.Essentials.Tests
         public void FileBasedStore_Should_Retain_Saved_XBIM_Files()
         {
             string transientXbimFile;
-            string savedXBimFile = Path.ChangeExtension(Guid.NewGuid().ToString(), ".xbim");
+            string savedXBimFile = Path.ChangeExtension(Guid.NewGuid().ToString(), TestEngine.DatabaseExtension);
 
             // Load with Esent/File-based store - creates a temp xbim file in %TEMP%
             using (var ifcStore = IfcStore.Open("TestFiles\\4walls1floorSite.ifc", null, 0))
@@ -838,7 +840,7 @@ namespace Xbim.Essentials.Tests
                 EditorsOrganisationName = "XbimTeam"
             };
 
-            using (var store = IfcStore.Create(credentials, XbimSchemaVersion.Ifc4, XbimStoreType.EsentDatabase))
+            using (var store = IfcStore.Create(credentials, XbimSchemaVersion.Ifc4, TestEngine.DatabaseStoreType))
             {
                 using (var txn = store.BeginTransaction())
                 {
@@ -850,7 +852,7 @@ namespace Xbim.Essentials.Tests
                 store.Close();
             }
 
-            using (var store = IfcStore.Create(credentials, XbimSchemaVersion.Ifc2X3, XbimStoreType.EsentDatabase))
+            using (var store = IfcStore.Create(credentials, XbimSchemaVersion.Ifc2X3, TestEngine.DatabaseStoreType))
             {
                 using (var txn = store.BeginTransaction())
                 {
@@ -869,7 +871,7 @@ namespace Xbim.Essentials.Tests
             const string path = "C:\\Data\\Martin\\document.txt";
             const string encodedPath = "C:\\\\Data\\\\Martin\\\\document.txt";
             const string test = "BackslashEncoding.ifc";
-            using (var store = IfcStore.Create(XbimSchemaVersion.Ifc2X3, XbimStoreType.EsentDatabase))
+            using (var store = IfcStore.Create(XbimSchemaVersion.Ifc2X3, TestEngine.DatabaseStoreType))
             {
                 using (var txn = store.BeginTransaction())
                 {

@@ -11,7 +11,7 @@ namespace Xbim.Essentials.Tests
 		[TestMethod]
 		public void BeginTransactionMustNotErasedHeaderEsentTest()
 		{
-			using (var model = IfcStore.Create(XbimSchemaVersion.Ifc2X3, XbimStoreType.EsentDatabase))
+			using (var model = IfcStore.Create(XbimSchemaVersion.Ifc2X3, TestEngine.DatabaseStoreType))
 			{
 				model.Header.FileDescription.Description.Add("ViewDefinition [TestView]");
 				model.Header.FileName = new StepFileName();
@@ -25,7 +25,7 @@ namespace Xbim.Essentials.Tests
 				Assert.AreEqual("TestingHeaderNotEmpty", model.Header.FileName.Name);
 			}
 
-			using (var model = IfcStore.Create(XbimSchemaVersion.Ifc4, XbimStoreType.EsentDatabase))
+			using (var model = IfcStore.Create(XbimSchemaVersion.Ifc4, TestEngine.DatabaseStoreType))
 			{
 				model.Header.FileDescription.Description.Add("ViewDefinition [TestView]");
 				model.Header.FileName = new StepFileName();
@@ -39,7 +39,7 @@ namespace Xbim.Essentials.Tests
 				Assert.AreEqual("TestingHeaderNotEmpty", model.Header.FileName.Name);
 			}
 
-			using (var model = IfcStore.Create(XbimSchemaVersion.Ifc4x1, XbimStoreType.EsentDatabase))
+			using (var model = IfcStore.Create(XbimSchemaVersion.Ifc4x1, TestEngine.DatabaseStoreType))
 			{
 				model.Header.FileDescription.Description.Add("ViewDefinition [TestView]");
 				model.Header.FileName = new StepFileName();

@@ -14,6 +14,7 @@ namespace Xbim.Essentials.Tests
         [TestMethod]
         public void CanUpgradeDbStucture()
         {
+            TestEngine.RequireEsent("upgrades the tables of an old Esent .xbim file");
             var sourceFile = @"GeometryCacheTestFiles\Monolith_v10.xBIM";
             var targetFile = @"GeometryCacheTestFiles\Monolith_v10_WIP.xBIM";
 
@@ -51,7 +52,7 @@ namespace Xbim.Essentials.Tests
         [TestMethod]
         public void ResourceReleaseOnOldModel()
         {
-            using (var model = IfcStore.Open(@"GeometryCacheTestFiles\Monolith_v10.xBIM"))
+            using (var model = IfcStore.Open(TestEngine.DatabaseTestFile(@"GeometryCacheTestFiles\Monolith_v10.xBIM")))
             {
                 var geomStore = model.GeometryStore;
                 var tp = geomStore.GetType().ToString();

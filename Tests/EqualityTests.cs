@@ -74,14 +74,16 @@ namespace Xbim.Essentials.Tests
         public void StoreEqualityTest()
         {
             Dictionary<IModel, int> d = new Dictionary<IModel, int>();
-            var model = IfcStore.Open(@"TestSourceFiles\P1.xbim");
-            d.Add(model, 1);
+            using (var model = IfcStore.Open(TestEngine.DatabaseTestFile(@"TestSourceFiles\P1.xbim")))
+            {
+                d.Add(model, 1);
 
-            int restored;
-            var restoredOk = d.TryGetValue(model, out restored);
+                int restored;
+                var restoredOk = d.TryGetValue(model, out restored);
 
-            Assert.IsTrue(restoredOk, "The store could not be found in the dictionary");
-            Assert.AreEqual(1, restored);
+                Assert.IsTrue(restoredOk, "The store could not be found in the dictionary");
+                Assert.AreEqual(1, restored);
+            }
         }
 
         /// <summary>
@@ -91,7 +93,7 @@ namespace Xbim.Essentials.Tests
         public void XbimInstanceHandleSupportsDictionary()
         {
             Dictionary<XbimInstanceHandle, int> d = new Dictionary<XbimInstanceHandle, int>();
-            using (var model = IfcStore.Open(@"TestSourceFiles\P1.xbim"))
+            using (var model = IfcStore.Open(TestEngine.DatabaseTestFile(@"TestSourceFiles\P1.xbim")))
             {
                 var ent = model.Instances.FirstOrDefault();
 

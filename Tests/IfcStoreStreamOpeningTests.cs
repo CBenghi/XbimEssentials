@@ -17,7 +17,7 @@ namespace Xbim.Essentials.Tests
             const string ifcPath = "TestFiles\\4walls1floorSite.ifc";
             const string xmlPath = "TestFiles\\OpenStreamTest.ifcxml";
             const string zipPath = "TestFiles\\OpenStreamTest.ifczip";
-            const string xbimPath = "TestFiles\\OpenStreamTest.xbim";
+            var xbimPath = "TestFiles\\OpenStreamTest" + TestEngine.DatabaseExtension;
 
             var instCount = 0L;
             //create file types
@@ -87,7 +87,7 @@ namespace Xbim.Essentials.Tests
             //Esent, XBIM
             using (var xbim = File.Open(xbimPath, FileMode.Open))
             {
-                using (var model = IfcStore.Open(xbim, StorageType.Xbim, XbimSchemaVersion.Ifc2X3, XbimModelType.EsentModel))
+                using (var model = IfcStore.Open(xbim, TestEngine.DatabaseStorageType, XbimSchemaVersion.Ifc2X3, XbimModelType.EsentModel))
                 {
                     Assert.AreEqual(instCount, model.Instances.Count);
                     model.Close();

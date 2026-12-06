@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The Xbim.Essentials.Tests suite run on the SQLite model, in file mode. Everything but the description is shared with
+    Xbim.Essentials.Sqlite.Memory.Tests, in Tests/LinkedTestSuite.props.
+  -->
+  <PropertyGroup>
+    <Description>Unit Tests for XBIM.Essentials, run on the SQLite model in file mode</Description>
+  </PropertyGroup>
+
+  <Import Project="..\Tests\LinkedTestSuite.props" />
+
+</Project>

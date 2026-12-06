@@ -65,7 +65,7 @@ namespace Xbim.Essentials.Tests
 
         private static string CreateFederation(XbimSchemaVersion schema, XbimEditorCredentials credentials, List<string> modelsNames)
         {
-            var fedName = string.Format(@"federation{0}.xbim", schema);
+            var fedName = string.Format(@"federation{0}", schema) + TestEngine.DatabaseExtension;
             using (var ifcStore = IfcStore.Create(fedName, credentials, schema))
             {
                 foreach (var modelName in modelsNames)
@@ -85,7 +85,7 @@ namespace Xbim.Essentials.Tests
             //
             for (int i = 1; i < 3; i++)
             {
-                var esentFileName = string.Format("model{0}{1}.xbim", i, schema);
+                var esentFileName = string.Format("model{0}{1}", i, schema) + TestEngine.DatabaseExtension;
                 var ifcFileName = Path.ChangeExtension(esentFileName, ".ifc");
 
                 using (var model = IfcStore.Create(esentFileName, credentials, schema))

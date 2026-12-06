@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The Xbim.Essentials.Tests suite run on the SQLite model in memory mode: SQLITE_MEMORY_SUITE makes the test bootstrap
+    (Tests/TestEngine.cs) register the SQLite provider with SqliteStorageMode.Memory. Everything else is shared with
+    Xbim.Essentials.Sqlite.Tests, in Tests/LinkedTestSuite.props.
+  -->
+  <PropertyGroup>
+    <Description>Unit Tests for XBIM.Essentials, run on the SQLite model in memory mode</Description>
+  </PropertyGroup>
+
+  <Import Project="..\Tests\LinkedTestSuite.props" />
+
+  <PropertyGroup>
+    <DefineConstants>$(DefineConstants);SQLITE_MEMORY_SUITE</DefineConstants>
+  </PropertyGroup>
+
+</Project>

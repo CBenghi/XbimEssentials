@@ -31,7 +31,7 @@ namespace Xbim.Essentials.Tests
         [TestMethod]
         public void IsSetup()
         {
-            _modelProvider.Should().BeOfType<HeuristicModelProvider>();
+            _modelProvider.Should().BeOfType(TestEngine.ProviderType);
         }
     }
 
@@ -60,7 +60,7 @@ namespace Xbim.Essentials.Tests
         {
             if (!XbimServices.Current.IsBuilt)
             {
-                XbimServices.Current.ConfigureServices(s => s.AddXbimToolkit(opt => opt.AddHeuristicModel()));
+                XbimServices.Current.ConfigureServices(s => s.AddXbimToolkit(opt => TestEngine.AddModelProvider(opt)));
             }
         }
 
@@ -85,7 +85,7 @@ namespace Xbim.Essentials.Tests
         {
             if (!XbimServices.Current.IsBuilt)
             {
-                XbimServices.Current.ConfigureServices(s => s.AddXbimToolkit(opt => opt.AddHeuristicModel()));
+                XbimServices.Current.ConfigureServices(s => s.AddXbimToolkit(opt => TestEngine.AddModelProvider(opt)));
             }
         }
 

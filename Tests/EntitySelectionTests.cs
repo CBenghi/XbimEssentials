@@ -17,7 +17,7 @@ namespace Xbim.Essentials.Tests
         {
             DirectoryInfo d = new DirectoryInfo(".");
             Debug.WriteLine(d.FullName);
-            using (var model = IfcStore.Open(@"TestSourceFiles\P1.xbim"))
+            using (var model = IfcStore.Open(TestEngine.DatabaseTestFile(@"TestSourceFiles\P1.xbim")))
             {
                 EntitySelection sel = new EntitySelection();
                 sel.CollectionChanged += Sel_CollectionChanged;
