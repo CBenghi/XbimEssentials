@@ -92,6 +92,8 @@ namespace Xbim.IO.Esent
         const int TransactionBatchSize = 100;
         private int _entityCount = 0;
         private readonly int _codePageOverride = -1;
+        private readonly bool _synchronous;
+        private IEntitySinkTransaction _synchronousTransaction;
 
         public int EntityCount
         {
@@ -100,7 +102,7 @@ namespace Xbim.IO.Esent
 
 
 
-        internal P21ToIndexParser(Stream inputP21, long streamSize, IEntitySink table, IPersistedEntityCache cache, int codePageOverride = -1, ILoggerFactory loggerFactory = default)
+        internal P21ToIndexParser(Stream inputP21, long streamSize, IEntitySink table, IPersistedEntityCache cache, int codePageOverride = -1, ILoggerFactory loggerFactory = default, bool synchronous = false)
             : base(inputP21, loggerFactory)
         {
 
@@ -112,6 +114,7 @@ namespace Xbim.IO.Esent
             _entityCount = 0;
             _streamSize = streamSize;
             _codePageOverride = codePageOverride;
+            _synchronous = synchronous;
             _logger = loggerFactory.CreateLogger<P21ToIndexParser>();
         }
 
@@ -128,6 +131,12 @@ namespace Xbim.IO.Esent
         protected override void BeginParse()
         {
             _binaryWriter = new BinaryWriter(new MemoryStream(0x7FFF));
+            if (_synchronous)
+            {
+                // entities are stored as they are parsed, on this thread: for hosts without threads, such as browser WASM
+                _synchronousTransaction = _table.BeginTransaction();
+                return;
+            }
             _toStore = new BlockingCollection<Tuple<int, short, List<int>, byte[], bool>>(512);
             if (_modelCache.IsCaching)
             {
@@ -191,6 +200,11 @@ namespace Xbim.IO.Esent
 
         protected override void EndParse()
         {
+            if (_synchronous)
+            {
+                EndSynchronousParse();
+                return;
+            }
             _toStore.CompleteAdding();
             _storeProcessor.Wait();
             if (_modelCache.IsCaching)
@@ -208,6 +222,46 @@ namespace Xbim.IO.Esent
             _storeProcessor.Dispose();
             _storeProcessor = null;
             Dispose();
+        }
+
+        private void EndSynchronousParse()
+        {
+            using (var transaction = _synchronousTransaction)
+            {
+                _synchronousTransaction = null;
+                _table.WriteHeader(Header);
+                transaction.Commit();
+            }
+            if (_modelCache.IsCaching)
+                ResolveForwardReferences();
+            Dispose();
+        }
+
+        private void StoreSynchronously(int label, short typeId, List<int> keys, byte[] data, bool indexed)
+        {
+            try
+            {
+                _table.AddEntity(label, typeId, keys, data, indexed, _synchronousTransaction);
+                long remainder = _entityCount % TransactionBatchSize;
+                if (remainder == TransactionBatchSize - 1)
+                {
+                    _synchronousTransaction.Commit();
+                    _synchronousTransaction.Begin();
+                }
+            }
+            catch (SystemException)
+            {
+                // ignored, as in the threaded store loop
+            }
+        }
+
+        private void ResolveForwardReferences()
+        {
+            while (_modelCache.ForwardReferences.Count > 0)
+            {
+                if (_modelCache.ForwardReferences.TryTake(out StepForwardReference forwardRef))
+                    forwardRef.Resolve(_modelCache.Read, _modelCache.Model.Metadata);
+            }
         }
 
         protected override void BeginHeader()
@@ -348,6 +402,12 @@ namespace Xbim.IO.Esent
                 var data = _binaryWriter.BaseStream as MemoryStream;
                 var bytes = data.ToArray();
                 var keys = new List<int>(_indexKeyValues);
+                if (_synchronous)
+                {
+                    StoreSynchronously(_currentLabel, type.TypeId, keys, bytes, type.IndexedClass);
+                    if (_modelCache.IsCaching) _modelCache.GetOrCreateInstanceFromCache(_currentLabel, type.Type, bytes);
+                    return;
+                }
                 _toStore.Add(new Tuple<int, short, List<int>, byte[], bool>(_currentLabel, type.TypeId, keys, bytes, type.IndexedClass));
                 if (this._modelCache.IsCaching) _toProcess.Add(new Tuple<int, Type, byte[]>(_currentLabel, type.Type, bytes));
             }
@@ -557,6 +617,9 @@ namespace Xbim.IO.Esent
 
         public void Dispose()
         {
+            // an unfinished synchronous import is rolled back
+            _synchronousTransaction?.Dispose();
+            _synchronousTransaction = null;
             if (_binaryWriter != null) _binaryWriter.Close();
             _binaryWriter = null;
         }
